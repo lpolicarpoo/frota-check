@@ -37,9 +37,10 @@ function driverShell() {
 }
 function renderDriver() {
   const p = document.getElementById('dpage');
-  const views = { home: dHome, wizard: dWizard, manut: dManut, abastecer: dFuel, historico: dHistory, ok: dSuccess, servico: dServico };
+  const views = { home: dHome, wizard: dWizard, manut: dManut, abastecer: dFuel, historico: dHistory, ok: dSuccess, servico: dServico, vistoria: vsView };
   p.innerHTML = (views[state.view] || dHome)();
   if (state.view === 'wizard' && W && STEPS[W.step].k === 'assinatura') initSig();
+  if (state.view === 'vistoria') setTimeout(vsInitPads);
   if (state.view === 'servico' && curSv() && curSv().status === 'em_execucao') initSig(curSv().retorno);
 }
 function dRender() { const y = window.scrollY; renderDriver(); hydrate(); window.scrollTo(0, y); }
@@ -64,6 +65,7 @@ function dHome() {
     <button class="bigbtn orange" onclick="MR=null;go('manut')"><span class="e">🔧</span><b>MANUTENÇÃO</b><small>O veículo tem problema</small></button>
     <button class="bigbtn gray" onclick="FU=null;go('abastecer')"><span class="e">⛽</span><b>ABASTECI</b><small>Registrar abastecimento</small></button>
   </div>
+  <button class="bigbtn wide navy" onclick="VS=null;go('vistoria')"><span class="e">🚜</span><div><b>VISTORIA DE MÁQUINA</b><small>Entrega ou devolução para o cliente</small></div></button>
   <button class="btn ghost block" onclick="go('historico')">📜 Meus checklists e pedidos</button>`;
 }
 function doTask(id) {

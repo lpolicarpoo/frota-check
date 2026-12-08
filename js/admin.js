@@ -74,7 +74,7 @@ function openSide() { document.body.classList.add('side-open'); }
 function closeSide() { document.body.classList.remove('side-open'); }
 function renderAdmin() {
   const allowed = navFor(state.user.role).filter(n => n.k).map(n => n.k);
-  if (can('gestor', 'gerencial')) allowed.push('veiculo');
+  if (can('gestor', 'gerencial')) allowed.push('veiculo', 'vsform');
   if (!allowed.includes(state.view)) state.view = 'painel';
   const out = PAGES[state.view]();
   document.getElementById('ptitle').textContent = out.title;

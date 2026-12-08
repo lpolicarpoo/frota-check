@@ -138,6 +138,7 @@ function destroyCharts() { while (charts.length) charts.pop().destroy(); }
   migrateUsers();
   ensureMaster();
   ensureExtras();
+  ensureVistorias();
   if (window.Chart) { Chart.defaults.font.family = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; Chart.defaults.color = '#5f6d7d'; }
   try {
     const n = JSON.parse(sessionStorage.getItem('fc_nav') || 'null');

@@ -63,3 +63,20 @@ Fotos são reduzidas no próprio celular (máx. 1280 px, JPEG 72%) e carimbadas 
 O sistema é estático (HTML/JS) e pode ser publicado no GitHub Pages ou em qualquer hospedagem.
 
 **Importante:** nesta versão, os dados ficam salvos **no navegador de cada aparelho** (localStorage/IndexedDB). Publicar online deixa o sistema acessível de qualquer lugar, mas os dados não são compartilhados entre aparelhos. Para uso real com vários usuários é preciso um banco de dados no servidor, por exemplo o Supabase.
+
+## Vistoria de máquina — entrega e devolução
+- Segue o mesmo modelo do checklist de vistoria e conservação em papel, com as seções:
+  1. Identificação
+  2. Inspeção física A–E, com OK / AV / NA em cada item
+  3. Registro de avarias
+  4. Observações e providências
+  5. Declaração e assinaturas
+- Pode ser preenchida pela página web:
+  - pelo **motorista**, no botão "Vistoria de máquina";
+  - pela **gestão**, no menu "Vistorias de máquinas".
+- **Vistoriador:** nome, selfie e assinatura.
+- **Quem retira ou devolve:** nome completo, CPF (validado), selfie e assinatura.
+- Item marcado como AV exige descrição e aceita fotos.
+- Na **devolução**, o vistoriador escolhe a entrega correspondente. O sistema mostra como cada item estava na entrega e destaca as **avarias novas**.
+- O documento final sai no mesmo formato do modelo, com botão "Imprimir / salvar PDF".
+- Se a providência for "Encaminhar à manutenção" e a máquina for da frota, o sistema abre uma OS automaticamente.
