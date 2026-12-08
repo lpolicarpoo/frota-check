@@ -211,6 +211,19 @@ const TASK_TIPOS = {
 const DESP_CATS = ['Motorista (salário e encargos)', 'Pedágio', 'Seguro', 'IPVA / Licenciamento', 'Multa', 'Rastreamento', 'Lavagem', 'Pneus', 'Estacionamento', 'Diárias / alimentação', 'Outros'];
 const REC_CATS = ['Frete', 'Locação do veículo', 'Serviço', 'Outros'];
 const FIN_TIPOS = { financiamento: 'Financiamento', leasing: 'Leasing', consorcio: 'Consórcio', divida: 'Dívida ativa' };
+const PLAN_TPL_LEVE = [
+  { item: 'Troca de óleo do motor', km: 10000, dias: 365, custo: 280 },
+  { item: 'Filtro de óleo', km: 10000, dias: 365, custo: 45 },
+  { item: 'Filtro de ar do motor', km: 20000, dias: 365, custo: 60 },
+  { item: 'Filtro de cabine (ar-condicionado)', km: 15000, dias: 365, custo: 60 },
+  { item: 'Filtro de combustível', km: 20000, dias: 730, custo: 70 },
+  { item: 'Revisão de freios (pastilhas / discos)', km: 20000, dias: 365, custo: 450 },
+  { item: 'Alinhamento e balanceamento', km: 10000, dias: 180, custo: 150 },
+  { item: 'Velas de ignição', km: 40000, dias: 730, custo: 180 },
+  { item: 'Fluido de freio', km: 30000, dias: 730, custo: 150 },
+  { item: 'Correia dentada', km: 60000, dias: 1460, custo: 650 },
+];
+const planTpl = tipo => tipo === 'leve' ? PLAN_TPL_LEVE : PLAN_TPL;
 const PLAN_TPL = [
   { item: 'Troca de óleo do motor', km: 10000, dias: 180, custo: 1200 },
   { item: 'Filtro de óleo', km: 10000, dias: 180, custo: 180 },

@@ -59,10 +59,21 @@ Fotos são reduzidas no próprio celular (máx. 1280 px, JPEG 72%) e carimbadas 
 - Pode criar, editar e excluir qualquer usuário e qualquer registro (veículos, checklists, abastecimentos, OS, lançamentos, serviços).
 - O master **não pode ser excluído** nem editado por outros perfis. Todos os demais usuários podem ser excluídos; o histórico deles é mantido.
 
-## Acesso online
-O sistema é estático (HTML/JS) e pode ser publicado no GitHub Pages ou em qualquer hospedagem.
-
-**Importante:** nesta versão, os dados ficam salvos **no navegador de cada aparelho** (localStorage/IndexedDB). Publicar online deixa o sistema acessível de qualquer lugar, mas os dados não são compartilhados entre aparelhos. Para uso real com vários usuários é preciso um banco de dados no servidor, por exemplo o Supabase.
+## Acesso online e banco de dados (Supabase)
+- **Site:** https://lpolicarpoo.github.io/frota-check/ (GitHub Pages).
+- **Banco de dados:** projeto Supabase **FrotaCheck**, região São Paulo, plano gratuito.
+  - Todos os registros ficam na tabela `records`, com coleção, id e dados em JSON.
+  - Os usuários ficam em `profiles`, ligados ao Supabase Auth.
+  - As alterações aparecem em tempo real em todos os aparelhos.
+- **Fotos e vídeos:** bucket privado `media` no Supabase Storage. O aparelho guarda uma cópia e envia quando há internet.
+- **Login:** Supabase Auth.
+  - Usuários sem "@" entram com o nome de usuário; internamente o login vira `usuario@usuarios.frotacheck.app`. Nenhum e-mail é enviado.
+- **Gestão de usuários:** criar, editar, bloquear e excluir passa pela Edge Function `admin-users` (`supabase/functions/admin-users`), que confere as permissões no servidor. O master não pode ser excluído.
+- **Segurança:** RLS ativo.
+  - Sem login, nada é lido nem gravado.
+  - Usuário bloqueado perde o acesso.
+  - Só gestor, financeiro, gerencial e master podem excluir registros.
+- **Sem conexão:** os dados ficam no aparelho e são enviados quando a internet volta.
 
 ## Vistoria de máquina — entrega e devolução
 - Segue o mesmo modelo do checklist de vistoria e conservação em papel, com as seções:

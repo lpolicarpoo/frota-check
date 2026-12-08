@@ -391,6 +391,11 @@ function vehicleForm(v) {
     ${fld('Categoria', inp('cat', v.cat, 'text', 'placeholder="Ex.: Truck baú"'))}${fld('Porte', `<select name="tipo">${opts(Object.entries(TIPOS_VEIC), v.tipo)}</select>`)}${fld('RENAVAM', inp('renavam', v.renavam))}${fld('Chassi', inp('chassi', v.chassi))}
     ${fld('KM atual', kmIn('kmAtual', v.kmAtual))}${fld('Motorista padrão', `<select name="motoristaPadrao">${uOpts(v.motoristaPadrao, 'motorista', '—')}</select>`)}${fld('Valor de aquisição (R$)', inp('valorAquisicao', v.valorAquisicao, 'number', 'step="0.01"'))}
   </div>
+  <h4>Dados do veículo (documento / seguro)</h4><div class="fgrid">
+    ${fld('Ano modelo', inp('anoModelo', v.anoModelo, 'number'))}${fld('Combustível', `<select name="combustivel">${opts(['', 'Flex', 'Gasolina', 'Etanol', 'Diesel', 'GNV', 'Elétrico', 'Híbrido'], v.combustivel || '')}</select>`)}${fld('Lotação (pessoas)', inp('lotacao', v.lotacao, 'number'))}${fld('Código FIPE', inp('codFipe', v.codFipe, 'text', 'placeholder="000000-0"'))}
+    ${fld('Tipo de utilização', inp('tipoUso', v.tipoUso, 'text', 'placeholder="Ex.: Comercial - Atividade profissional"'))}${fld('Dispositivo em comodato', inp('comodato', v.comodato))}${fld('Condição exclusiva', inp('condicaoExclusiva', v.condicaoExclusiva))}
+    ${['chassiRemarcado:Chassi remarcado', 'zeroKm:Zero km', 'blindado:Veículo blindado', 'kitGas:Kit gás', 'isencaoFiscal:Isenção fiscal'].map(x => { const [k, t] = x.split(':'); return fld(t, `<select name="${k}">${opts([['nao', 'Não'], ['sim', 'Sim']], v[k] === 'sim' ? 'sim' : 'nao')}</select>`); }).join('')}
+  </div>
   <h4>Óleos, filtros e pneus</h4><div class="fgrid">
     ${fld('Óleo do motor', inp('oleoMotor', v.oleoMotor, 'text', 'placeholder="Ex.: 15W40 CK-4 — 38 L"'))}${fld('Óleo câmbio / diferencial', inp('oleoCambio', v.oleoCambio))}
     ${fld('Filtro de óleo', inp('filtroOleo', v.filtroOleo))}${fld('Filtro de ar', inp('filtroAr', v.filtroAr))}${fld('Filtro de combustível', inp('filtroComb', v.filtroComb))}${fld('Filtro de cabine', inp('filtroCabine', v.filtroCabine))}
@@ -413,10 +418,12 @@ function saveVehicle(id) {
     placa, marca: f.marca, modelo: f.modelo, ano: +f.ano || '', cat: f.cat, tipo: f.tipo, renavam: f.renavam, chassi: f.chassi, kmAtual: +f.kmAtual || 0,
     motoristaPadrao: f.motoristaPadrao, valorAquisicao: +f.valorAquisicao || 0, oleoMotor: f.oleoMotor, oleoCambio: f.oleoCambio, filtroOleo: f.filtroOleo,
     filtroAr: f.filtroAr, filtroComb: f.filtroComb, filtroCabine: f.filtroCabine, psi: +f.psi || 0, consumoRef: +f.consumoRef || 0, obs: f.obs,
+    anoModelo: +f.anoModelo || '', combustivel: f.combustivel, lotacao: +f.lotacao || '', codFipe: f.codFipe, tipoUso: f.tipoUso, comodato: f.comodato, condicaoExclusiva: f.condicaoExclusiva,
+    chassiRemarcado: f.chassiRemarcado, zeroKm: f.zeroKm, blindado: f.blindado, kitGas: f.kitGas, isencaoFiscal: f.isencaoFiscal,
     seguro: { seguradora: f.seg_seguradora, apolice: f.seg_apolice, vencimento: f.seg_vencimento, premio: +f.seg_premio || 0 },
     docs: [...document.querySelectorAll('#docrows .docrow')].map(r => ({ tipo: r.querySelector('.d_tipo').value.trim(), numero: r.querySelector('.d_num').value, vencimento: r.querySelector('.d_venc').value })).filter(d => d.tipo),
   });
-  if (isNew) { db.vehicles.push(v); PLAN_TPL.forEach(p => db.plans.push({ id: uid(), vehicleId: v.id, item: p.item, intervaloKm: p.km, intervaloDias: p.dias, ultimoKm: v.kmAtual, ultimaData: TODAY, custoEstimado: p.custo })); }
+  if (isNew) { db.vehicles.push(v); planTpl(v.tipo).forEach(p => db.plans.push({ id: uid(), vehicleId: v.id, item: p.item, intervaloKm: p.km, intervaloDias: p.dias, ultimoKm: v.kmAtual, ultimaData: TODAY, custoEstimado: p.custo })); }
   save(); closeModal(); toast(isNew ? 'Veículo cadastrado com plano de manutenção padrão' : 'Veículo salvo', 'ok'); go('veiculo', { id: v.id, tab: isNew ? 'resumo' : 'dados' });
 }
 function delVehicle(id) {
@@ -861,35 +868,41 @@ function userForm(id) {
   ${fld('Acesso', `<select name="ativo">${opts([['1', 'Ativo'], ['0', 'Bloqueado']], u.ativo === false ? '0' : '1')}</select>`)}
   ${fld('Categoria CNH', inp('cnh', u.cnh))}${fld('Vencimento CNH', inp('cnhVenc', u.cnhVenc, 'date'))}</div>
   <h4>${id ? 'Redefinir senha' : 'Senha provisória *'}</h4>
-  <div class="pwgen">${inp('senha', id ? '' : randomPin(), 'text', `${id ? '' : 'required'} minlength="4" autocomplete="off" placeholder="${id ? 'Deixe vazio para manter a senha atual' : ''}"`)}<button type="button" class="btn ghost sm" onclick="this.form.senha.value=randomPin()">🎲 Gerar</button></div>
+  <div class="pwgen">${inp('senha', id ? '' : randomPin(), 'text', `${id ? '' : 'required'} minlength="6" autocomplete="off" placeholder="${id ? 'Deixe vazio para manter a senha atual' : ''}"`)}<button type="button" class="btn ghost sm" onclick="this.form.senha.value=randomPin()">🎲 Gerar</button></div>
   <p class="mut small">A pessoa entra com esta senha e é obrigada a trocar por uma senha só dela no primeiro acesso.</p>
   <div class="factions">${id ? `<button type="button" class="btn ghost danger" onclick="delUser('${id}')">Excluir</button>` : ''}<button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn pri">💾 Salvar</button></div></form>`);
 }
-function saveUser(id) {
+async function saveUser(id) {
   const f = formData('uform'), login = normLogin(f.login);
   if (!login) return toast('Informe o usuário (só letras, números, ponto ou traço)', 'bad');
   if (db.users.some(x => x.login === login && x.id !== id)) return toast(`O usuário "${login}" já existe. Escolha outro.`, 'bad');
-  if ((!id || f.senha) && (f.senha || '').length < 4) return toast('A senha provisória precisa ter pelo menos 4 caracteres', 'bad');
+  if ((!id || f.senha) && (f.senha || '').length < 6) return toast('A senha provisória precisa ter pelo menos 6 caracteres', 'bad');
   if (!rolesICanSet().includes(f.role)) return toast('Você não tem permissão para dar este perfil', 'bad');
   if (id && !canEditUser(byId('users', id))) return toast('Você não tem permissão para alterar este usuário', 'bad');
-  const u = id ? byId('users', id) : { id: uid() };
-  Object.assign(u, { nome: f.nome.trim(), login, role: f.role, cnh: f.cnh, cnhVenc: f.cnhVenc, ativo: f.ativo === '1' });
-  if (f.senha) setPassword(u, f.senha, true);
-  if (!id) { u.criadoPor = state.user.id; db.users.push(u); }
-  save(); closeModal(); render();
-  if (f.senha) modal(`<h2>✅ Acesso ${id ? 'redefinido' : 'criado'}</h2><p>Entregue estes dados para <b>${esc(u.nome)}</b>:</p>
+  const extra = { cnh: f.cnh, cnhVenc: f.cnhVenc, ...(id ? {} : { criadoPor: state.user.id }) };
+  if (id) { const o = byId('users', id); ['eff', 'criadoPor'].forEach(k => { if (o[k] !== undefined && extra[k] === undefined) extra[k] = o[k]; }); }
+  busy(true, 'Salvando…');
+  try {
+    if (id) await adminUsers({ action: 'update', app_id: id, nome: f.nome.trim(), login, role: f.role, ativo: f.ativo === '1', extra, password: f.senha || undefined });
+    else await adminUsers({ action: 'create', app_id: uid(), nome: f.nome.trim(), login, role: f.role, ativo: f.ativo === '1', extra, password: f.senha, trocar: true });
+    await loadUsers();
+  } catch (e) { busy(false); return toast(e.message, 'bad'); }
+  busy(false); closeModal(); render();
+  if (f.senha) modal(`<h2>✅ Acesso ${id ? 'redefinido' : 'criado'}</h2><p>Entregue estes dados para <b>${esc(f.nome)}</b>:</p>
     <div class="cred"><span>Usuário</span><b>${esc(login)}</b><span>Senha provisória</span><b>${esc(f.senha)}</b></div>
     <p class="mut">No primeiro acesso o sistema vai pedir para criar uma senha nova. Depois disso, nem o gestor sabe a senha dela.</p>
     <div class="factions"><button class="btn pri" onclick="closeModal()">Entendi</button></div>`);
   else toast('Usuário salvo', 'ok');
 }
-function delUser(id) {
+async function delUser(id) {
   const u = byId('users', id);
   if (!u || u.role === 'master') return toast('O usuário master não pode ser excluído', 'bad');
   if (!canEditUser(u) || id === state.user.id) return;
   const uses = db.checklists.some(c => c.userId === id) || db.fuel.some(f => f.userId === id) || (db.servicos || []).some(s => s.motoristaId === id);
   if (!confirm(`EXCLUIR DEFINITIVAMENTE ${u.nome} (${u.login})?${uses ? '\n\nO histórico (checklists, abastecimentos, serviços) continua guardado, mas sem o cadastro do usuário.' : ''}\n\nNão dá para desfazer.`)) return;
-  db.users = db.users.filter(x => x.id !== id);
+  busy(true, 'Excluindo…');
+  try { await adminUsers({ action: 'delete', app_id: id }); await loadUsers(); } catch (e) { busy(false); return toast(e.message, 'bad'); }
+  busy(false);
   db.tasks = db.tasks.filter(t => !(t.userId === id && t.status === 'pendente'));
   db.vehicles.forEach(v => { if (v.motoristaPadrao === id) v.motoristaPadrao = null; });
   save(); closeModal(); render(); toast('Usuário excluído');
