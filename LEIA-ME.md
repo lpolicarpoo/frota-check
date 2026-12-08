@@ -75,19 +75,21 @@ Fotos são reduzidas no próprio celular (máx. 1280 px, JPEG 72%) e carimbadas 
   - Só gestor, financeiro, gerencial e master podem excluir registros.
 - **Sem conexão:** os dados ficam no aparelho e são enviados quando a internet volta.
 
-## Vistoria de máquina — entrega e devolução
+## Vistoria de veículo — entrega (retirada) e devolução
+- A **entrega** é a retirada do veículo por funcionário ou motorista da Nova Rental; a **devolução** é a volta dele.
 - Segue o mesmo modelo do checklist de vistoria e conservação em papel, com as seções:
   1. Identificação
-  2. Inspeção física A–E, com OK / AV / NA em cada item
-  3. Registro de avarias
-  4. Observações e providências
-  5. Declaração e assinaturas
+  2. **Fotos do veículo**: frente, traseira, laterais e painel/hodômetro (obrigatórias), interior e outras. Dá para tirar na hora ou escolher da galeria.
+  3. Inspeção física A–E, com OK / AV / NA em cada item
+  4. Registro de avarias
+  5. Observações e providências
+  6. Declaração: nome do vistoriador; nome completo e CPF (validado) de quem retira ou devolve
 - Pode ser preenchida pela página web:
-  - pelo **motorista**, no botão "Vistoria de máquina";
-  - pela **gestão**, no menu "Vistorias de máquinas".
-- **Vistoriador:** nome, selfie e assinatura.
-- **Quem retira ou devolve:** nome completo, CPF (validado), selfie e assinatura.
+  - pelo **motorista**, no botão "Vistoria de veículo";
+  - pela **gestão**, no menu "Vistorias (entrega/devolução)".
+- **Conclusão em tela própria:** ao tocar em Finalizar, abre uma tela para cada pessoa **assinar** e depois **tirar a selfie** (câmera frontal dentro da tela; se o aparelho não permitir, abre a câmera do sistema).
+- **Local (GPS):** no fim, o aparelho registra o local da retirada ou da devolução, com endereço, coordenadas e precisão. Se a localização for negada, dá para tentar de novo ou concluir mesmo assim, e a vistoria fica marcada como **SEM LOCALIZAÇÃO**. O endereço vem do OpenStreetMap.
 - Item marcado como AV exige descrição e aceita fotos.
-- Na **devolução**, o vistoriador escolhe a entrega correspondente. O sistema mostra como cada item estava na entrega e destaca as **avarias novas**.
-- O documento final sai no mesmo formato do modelo, com botão "Imprimir / salvar PDF".
-- Se a providência for "Encaminhar à manutenção" e a máquina for da frota, o sistema abre uma OS automaticamente.
+- Na **devolução**, o vistoriador escolhe a retirada correspondente. O sistema mostra como cada item estava na retirada e destaca as **avarias novas**.
+- O documento final sai no mesmo formato do modelo, com fotos, local e botão "Imprimir / salvar PDF". A lista mostra o local de cada vistoria com link para o mapa.
+- Se a providência for "Encaminhar à manutenção" e o veículo for da frota, o sistema abre uma OS automaticamente.

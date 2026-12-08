@@ -134,8 +134,8 @@ function loginView() {
 function modal(html, o = {}) {
   closeModal();
   const m = document.createElement('div'); m.className = 'modal-bg';
-  m.innerHTML = `<div class="modal ${o.wide ? 'wide' : ''}" role="dialog" aria-modal="true"><button class="x" onclick="closeModal()" aria-label="Fechar">✕</button>${html}</div>`;
-  m.addEventListener('mousedown', e => { if (e.target === m) closeModal(); });
+  m.innerHTML = `<div class="modal ${o.wide ? 'wide' : ''} ${o.cls || ''}" role="dialog" aria-modal="true"><button class="x" onclick="${o.onX || 'closeModal()'}" aria-label="Fechar">✕</button>${html}</div>`;
+  if (!o.lock) m.addEventListener('mousedown', e => { if (e.target === m) closeModal(); });
   document.body.appendChild(m); document.body.classList.add('modal-open'); hydrate(m);
   return m;
 }
