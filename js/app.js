@@ -96,7 +96,7 @@ function loginView() {
     <p id="lg_err" class="lg-err" role="alert"></p>
     <button class="btn huge pri">ENTRAR ➜</button>
     <p class="mut center">Esqueceu a senha? Fale com o gestor da frota.</p>
-    <details class="demo-note"><summary>Acessos de demonstração</summary><p>Senhas iniciais dos dados de exemplo. Motoristas precisam trocar a senha no primeiro acesso.</p><table class="tbl compact">${demo}</table><a onclick="resetDemo()">Restaurar dados de demonstração</a></details>
+    ${/^(localhost|127\.0\.0\.1|\[::1\]|.*\.local)$/.test(location.hostname) || location.protocol === 'file:' || /^(192\.168|10\.)/.test(location.hostname) ? `<details class="demo-note"><summary>Acessos de demonstração</summary><p>Senhas iniciais dos dados de exemplo. Motoristas precisam trocar a senha no primeiro acesso.</p><table class="tbl compact">${demo}</table><a onclick="resetDemo()">Restaurar dados de demonstração</a></details>` : ''}
     </form></div>`;
 }
 
